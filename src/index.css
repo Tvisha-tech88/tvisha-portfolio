@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Montserrat", "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-ink: #080808;
+  --color-paper: #F7F7F7;
+  --color-silver: #AEB2BA;
+  --color-muted: #85858D;
+}
+
+:root {
+  --bg-black: #080808;
+  --bg-white: #F7F7F7;
+  --silver: #AEB2BA;
+  --muted: #85858D;
+}
+
+html {
+  background-color: var(--bg-black);
+  color: var(--bg-white);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-black);
+  color: var(--bg-white);
+  overflow-x: clip;
+  position: relative;
+}
+
+/* Restrained scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272c;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #AEB2BA;
+}
+
+/* Signature metallic silver-grey gradient for giant uppercase headings on #080808 */
+.heading-silver {
+  background: linear-gradient(180deg, #F7F7F7 18%, #C4C8D0 58%, #767A84 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Reference pill button: dark violet-to-orange glowing gradient border */
+.contact-pill-glow {
+  background: linear-gradient(135deg, rgba(155, 112, 255, 0.35), rgba(217, 70, 239, 0.28) 55%, rgba(255, 155, 98, 0.35));
+  border: 1px solid rgba(255, 155, 98, 0.55);
+  box-shadow:
+    0 0 26px rgba(155, 112, 255, 0.32),
+    0 0 42px rgba(217, 70, 239, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.contact-pill-glow:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow:
+    0 0 36px rgba(155, 112, 255, 0.5),
+    0 0 58px rgba(255, 155, 98, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* Custom desktop cursor */
+@media (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button {
+    cursor: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,11 +1,11 @@
-import { useState } from 'react';
-import { FEATURED_PROJECTS, type FeaturedProject } from '../data/projects';
+import { FEATURED_PROJECTS } from '../data/projects';
 import { ProjectCard } from './ProjectCard';
-import { ProjectCaseStudy } from './ProjectCaseStudy';
 
-export function ProjectsSection() {
-  const [selectedProject, setSelectedProject] = useState<FeaturedProject | null>(null);
+interface ProjectsSectionProps {
+  onOpenCaseStudy: (slug: string) => void;
+}
 
+export function ProjectsSection({ onOpenCaseStudy }: ProjectsSectionProps) {
   return (
     <section
       id="work"
@@ -29,16 +29,11 @@ export function ProjectsSection() {
               key={project.id}
               project={project}
               stickyIndex={idx}
-              onSelect={setSelectedProject}
+              onOpenCaseStudy={onOpenCaseStudy}
             />
           ))}
         </div>
       </div>
-
-      <ProjectCaseStudy
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
     </section>
   );
 }

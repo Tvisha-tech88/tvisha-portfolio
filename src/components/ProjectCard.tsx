@@ -13,7 +13,7 @@ import {
 interface ProjectCardProps {
   project: FeaturedProject;
   stickyIndex: number;
-  onSelect: (project: FeaturedProject) => void;
+  onOpenCaseStudy: (slug: string) => void;
 }
 
 const CARD_ACCENTS: Record<FeaturedProject['id'], string> = {
@@ -42,7 +42,7 @@ function renderProjectPreview(id: FeaturedProject['id']) {
   }
 }
 
-export function ProjectCard({ project, stickyIndex, onSelect }: ProjectCardProps) {
+export function ProjectCard({ project, stickyIndex, onOpenCaseStudy }: ProjectCardProps) {
   const accent = CARD_ACCENTS[project.id];
 
   return (
@@ -76,38 +76,76 @@ export function ProjectCard({ project, stickyIndex, onSelect }: ProjectCardProps
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <a
-            href={project.caseStudy.githubUrl}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`${project.title} GitHub repository`}
-            className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 font-mono text-[10px] tracking-[0.18em] text-[#AEB2BA] transition hover:border-white/50 hover:text-[#F7F7F7]"
-          >
-            <GitHubIcon className="h-3.5 w-3.5" />
-            GITHUB
-          </a>
-
-          {project.caseStudy.liveDemoUrl && (
+          {project.githubUrl ? (
             <a
-              href={project.caseStudy.liveDemoUrl}
+              href={project.githubUrl}
               target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-4 py-2 font-mono text-[10px] tracking-[0.18em] text-[#AEB2BA] transition hover:border-white/50 hover:text-[#F7F7F7]"
+              rel="noopener noreferrer"
+              aria-label={`${project.title} GitHub repository`}
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 font-mono text-[10px] tracking-[0.18em] text-[#AEB2BA] transition hover:border-white/50 hover:text-[#F7F7F7]"
             >
-              LIVE PROJECT
-              <ArrowUpRight className="h-3.5 w-3.5" />
+              <GitHubIcon className="h-3.5 w-3.5" />
+              GITHUB
             </a>
+          ) : (
+            <button
+              type="button"
+              disabled
+              aria-disabled="true"
+              title="Repository not yet uploaded"
+              className="inline-flex cursor-not-allowed items-center gap-2 rounded-full border border-white/10 px-4 py-2 font-mono text-[10px] tracking-[0.18em] text-[#85858D]/65 opacity-55"
+            >
+              <GitHubIcon className="h-3.5 w-3.5" />
+              REPO PENDING
+            </button>
           )}
 
-          <button
-            type="button"
-            onClick={() => onSelect(project)}
-            data-cursor="OPEN"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#F7F7F7] px-5 py-2 font-mono text-[10px] font-semibold tracking-[0.18em] text-[#080808] transition hover:scale-[1.03] hover:bg-white"
-          >
-            CASE STUDY
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </button>
+          {project.liveDemoUrl ? (
+            <a
+              href={project.liveDemoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-4 py-2 font-mono text-[10px] tracking-[0.18em] text-[#AEB2BA] transition hover:border-white/50 hover:text-[#F7F7F7]"
+            >
+              DEMO
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          ) : (
+            <button
+              type="button"
+              disabled
+              aria-disabled="true"
+              title="No live deployment — runs locally via repository instructions"
+              className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-full border border-white/10 px-4 py-2 font-mono text-[10px] tracking-[0.18em] text-[#85858D]/60 opacity-45"
+            >
+              DEMO
+            </button>
+          )}
+
+          {project.hasCaseStudy && project.caseStudy ? (
+            <a
+              href={`/projects/${project.caseStudy.slug}`}
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenCaseStudy(project.caseStudy!.slug);
+              }}
+              data-cursor="OPEN"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#F7F7F7] px-5 py-2 font-mono text-[10px] font-semibold tracking-[0.18em] text-[#080808] transition hover:scale-[1.03] hover:bg-white"
+            >
+              CASE STUDY
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          ) : (
+            <button
+              type="button"
+              disabled
+              aria-disabled="true"
+              title="Detailed case study will be added after repository upload"
+              className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-full border border-white/15 px-5 py-2 font-mono text-[10px] tracking-[0.18em] text-[#85858D]/70 opacity-60"
+            >
+              COMING SOON
+            </button>
+          )}
         </div>
       </div>
 

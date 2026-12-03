@@ -198,7 +198,7 @@ export function CaseStudyPage({
                   </a>
                 )}
 
-                {project.liveDemoUrl ? (
+                {project.liveDemoUrl && (
                   <a
                     href={project.liveDemoUrl}
                     target="_blank"
@@ -208,16 +208,6 @@ export function CaseStudyPage({
                     LIVE DEMO
                     <ArrowUpRight className="h-4 w-4" />
                   </a>
-                ) : (
-                  <button
-                    type="button"
-                    disabled
-                    aria-disabled="true"
-                    title="Runs locally via repository setup; no public deployment URL"
-                    className="inline-flex cursor-not-allowed items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 font-mono text-xs tracking-[0.16em] text-[#85858D] opacity-55"
-                  >
-                    NO LIVE DEMO (LOCAL)
-                  </button>
                 )}
               </div>
             </div>

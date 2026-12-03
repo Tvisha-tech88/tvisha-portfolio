@@ -100,7 +100,7 @@ export function ProjectCard({ project, stickyIndex, onOpenCaseStudy }: ProjectCa
             </button>
           )}
 
-          {project.liveDemoUrl ? (
+          {project.liveDemoUrl && (
             <a
               href={project.liveDemoUrl}
               target="_blank"
@@ -110,16 +110,6 @@ export function ProjectCard({ project, stickyIndex, onOpenCaseStudy }: ProjectCa
               DEMO
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
-          ) : (
-            <button
-              type="button"
-              disabled
-              aria-disabled="true"
-              title="No live deployment — runs locally via repository instructions"
-              className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-full border border-white/10 px-4 py-2 font-mono text-[10px] tracking-[0.18em] text-[#85858D]/60 opacity-45"
-            >
-              DEMO
-            </button>
           )}
 
           {project.hasCaseStudy && project.caseStudy ? (
